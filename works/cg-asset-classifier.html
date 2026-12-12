@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CG Asset Classifierの開発背景、AIモデルの学習・評価・改善、Webアプリケーションの紹介。">
+    <title>CG Asset Classifier | Ryota Fujita</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+</head>
+
+<body class="project-page">
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html" class="logo">
+                RYOTA FUJITA<span>.</span>
+            </a>
+
+            <a href="../index.html#works" class="back-link">
+                ← Back to Works
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- プロジェクト概要 -->
+        <section class="project-hero">
+            <div class="container">
+
+                <p class="eyebrow">
+                    01 / AI DEVELOPMENT / 2026
+                </p>
+
+                <div class="project-labels">
+                    <span>個人開発</span>
+                    <span>Machine Learning</span>
+                    <span>Web Application</span>
+                </div>
+
+                <h1>CG Asset Classifier</h1>
+
+                <p class="project-subtitle">
+                    AIによるCGアセット分類支援システム
+                </p>
+
+                <p class="project-intro">
+                    CG制作におけるデータ整理・分類の負担を軽減し、
+                    クリエイターが本来の制作活動に集中できる環境を
+                    目指したAI画像分類システムです。
+                </p>
+
+                <div class="project-kpis">
+
+                    <div class="project-kpi">
+                        <strong>93.33<span>%</span></strong>
+                        <p>最終テスト精度</p>
+                        <small>56 / 60 images</small>
+                    </div>
+
+                    <div class="project-kpi">
+                        <strong>800<span>枚</span></strong>
+                        <p>データセット</p>
+                        <small>400 → 800 images</small>
+                    </div>
+
+                    <div class="project-kpi">
+                        <strong>+6.67<span>pt</span></strong>
+                        <p>検証精度の改善</p>
+                        <small>83.33% → 90.00%</small>
+                    </div>
+
+                    <div class="project-kpi">
+                        <strong>4<span>種類</span></strong>
+                        <p>分類カテゴリ</p>
+                        <small>Image Classification</small>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <a href="#demo" class="button button-white">
+                        ▶ デモ動画を見る
+                    </a>
+
+                    <a href="https://github.com/fjita-ryota/CG_Asset_Classifier-2026"
+                        class="button project-outline"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ページ内ナビゲーション -->
+        <nav class="project-navigation" aria-label="作品詳細メニュー">
+            <div class="container">
+                <a href="#demo">デモ</a>
+                <a href="#background">開発背景</a>
+                <a href="#features">機能</a>
+                <a href="#architecture">システム構成</a>
+                <a href="#dataset">データセット</a>
+                <a href="#development">開発過程</a>
+                <a href="#evaluation">評価結果</a>
+                <a href="#challenges">工夫・課題</a>
+            </div>
+        </nav>
+
+        <!-- デモ動画 -->
+        <section class="section" id="demo">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">01 / APPLICATION DEMO</p>
+                    <h2>アプリケーションデモ</h2>
+                    <p class="section-description">
+                        開発したWebアプリケーションの実際の動作
+                    </p>
+                </div>
+
+                <div class="demo-layout">
+
+                    <div class="video-wrapper">
+
+                        <video controls playsinline preload="metadata">
+                            <source
+                                src="../assets/videos/CG_Asset_Classifier_Demo_v2.mp4"
+                                type="video/mp4">
+                            お使いのブラウザは動画再生に対応していません。
+                        </video>
+
+                        <div class="video-caption">
+                            CG Asset Classifier — Application Demo
+                        </div>
+
+                    </div>
+
+                    <div class="demo-description">
+
+                        <p class="eyebrow">DEMO CONTENTS</p>
+
+                        <h3>AIによる画像分類をWeb上で実現</h3>
+
+                        <p>
+                            学習済みモデルをGradioによって
+                            Webアプリケーション化しました。
+                        </p>
+
+                        <ul class="project-check-list">
+                            <li>単一画像のカテゴリ分類</li>
+                            <li>カテゴリ別分類スコアの表示</li>
+                            <li>複数画像の一括分類</li>
+                            <li>分類結果のCSV出力</li>
+                        </ul>
+
+                        <p class="project-note">
+                            本ページでは実際の操作を録画した動画を
+                            掲載しています。AI推論機能のオンライン公開は
+                            現在行っていません。
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 開発背景 -->
+        <section class="section project-alt" id="background">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">02 / BACKGROUND & PURPOSE</p>
+                    <h2>開発背景・目的</h2>
+                </div>
+
+                <div class="project-two-columns">
+
+                    <article class="detail-card">
+
+                        <span class="detail-label">BACKGROUND</span>
+
+                        <h3>CG制作データの管理に着目</h3>
+
+                        <p>
+                            CGを学ぶ学生の制作環境に関心を持ったことを
+                            きっかけに、制作データの管理を効率化する
+                            方法について考えました。
+                        </p>
+
+                        <p>
+                            CG制作では、キャラクター、自然物、小物、
+                            乗り物など、多種多様なアセットが使用されます。
+                            データが増えるにつれて、分類や整理、
+                            必要な素材の検索に手間がかかることが考えられます。
+                        </p>
+
+                    </article>
+
+                    <article class="detail-card">
+
+                        <span class="detail-label">PURPOSE</span>
+
+                        <h3>AIによって制作活動を支援する</h3>
+
+                        <p>
+                            画像認識AIを活用し、CGアセットの分類作業を
+                            支援できないかと考え、本システムを開発しました。
+                        </p>
+
+                        <p>
+                            AIによってクリエイターの制作活動そのものを
+                            置き換えるのではなく、制作に付随する管理業務の
+                            負担を軽減することを目的としています。
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="project-message">
+                    <p class="eyebrow">PROJECT CONCEPT</p>
+                    <h3>
+                        AIで制作を置き換えるのではなく、<br>
+                        人が制作に集中できる環境をつくる。
+                    </h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 主な機能 -->
+        <section class="section" id="features">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">03 / FEATURES</p>
+                    <h2>主な機能</h2>
+                </div>
+
+                <div class="feature-grid">
+
+                    <article class="detail-card">
+                        <span class="feature-number">01</span>
+                        <h3>単一画像分類</h3>
+                        <p>
+                            アップロードされた画像1枚をAIで解析し、
+                            4カテゴリの中から分類結果を推定します。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="feature-number">02</span>
+                        <h3>一括画像分類</h3>
+                        <p>
+                            複数のCGアセット画像をまとめて処理し、
+                            ファイルごとの分類結果を一覧表示します。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="feature-number">03</span>
+                        <h3>分類スコアの可視化</h3>
+                        <p>
+                            Softmaxによって算出された各カテゴリの
+                            スコアをグラフで確認できます。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="feature-number">04</span>
+                        <h3>要確認判定</h3>
+                        <p>
+                            最大分類スコアが70%未満の場合は
+                            「要確認」と表示し、人間による確認を促します。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="feature-number">05</span>
+                        <h3>CSV出力</h3>
+                        <p>
+                            一括分類結果をCSV形式で保存し、
+                            アセット管理などへの活用を可能にします。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="feature-number">06</span>
+                        <h3>Webインターフェース</h3>
+                        <p>
+                            Gradioを使用し、プログラミングの知識がなくても
+                            ブラウザから操作できるUIを構築しました。
+                        </p>
+                    </article>
+
+                </div>
+
+                <h3 class="project-subheading">分類カテゴリ</h3>
+
+                <div class="category-grid">
+
+                    <article class="category-card">
+                        <span>01</span>
+                        <h3>Character</h3>
+                        <p>人物・キャラクター・動物</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>02</span>
+                        <h3>Nature</h3>
+                        <p>植物・岩・自然物</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>03</span>
+                        <h3>Props</h3>
+                        <p>家具・道具・小物</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>04</span>
+                        <h3>Vehicle</h3>
+                        <p>自動車・航空機・船舶</p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- システム構成 -->
+        <section class="section project-alt" id="architecture">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">04 / SYSTEM ARCHITECTURE</p>
+                    <h2>システム構成</h2>
+                    <p class="section-description">
+                        画像入力から分類結果の出力までの処理フロー
+                    </p>
+                </div>
+
+                <div class="architecture-flow">
+
+                    <div class="flow-node">
+                        <span>INPUT</span>
+                        <h3>CGアセット画像</h3>
+                        <p>画像アップロード</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-node">
+                        <span>PREPROCESSING</span>
+                        <h3>画像前処理</h3>
+                        <p>
+                            RGB変換 → 224 × 224 Resize<br>
+                            Tensor変換 → ImageNet正規化
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-node flow-model">
+                        <span>DEEP LEARNING MODEL</span>
+                        <h3>ResNet18</h3>
+                        <p>学習済みモデルによる画像分類</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-node">
+                        <span>CLASSIFICATION</span>
+                        <h3>Softmax・カテゴリ推定</h3>
+                        <p>4カテゴリの分類スコアを算出</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-branches">
+
+                        <div class="flow-node flow-success">
+                            <span>70%以上</span>
+                            <h3>分類済み</h3>
+                            <p>カテゴリを表示</p>
+                        </div>
+
+                        <div class="flow-node flow-warning">
+                            <span>70%未満</span>
+                            <h3>要確認</h3>
+                            <p>人間による確認を促す</p>
+                        </div>
+
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-node">
+                        <span>OUTPUT</span>
+                        <h3>分類結果表示・CSV出力</h3>
+                        <p>一括分類時はCSV形式で保存可能</p>
+                    </div>
+
+                </div>
+
+                <h3 class="project-subheading">使用技術</h3>
+
+                <div class="project-table-wrapper">
+                    <table class="project-table">
+                        <thead>
+                            <tr>
+                                <th>技術</th>
+                                <th>使用目的</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Python</td>
+                                <td>システム全体の実装</td>
+                            </tr>
+                            <tr>
+                                <td>PyTorch / Torchvision</td>
+                                <td>モデル構築・学習・画像前処理</td>
+                            </tr>
+                            <tr>
+                                <td>ResNet18</td>
+                                <td>画像分類モデル</td>
+                            </tr>
+                            <tr>
+                                <td>Transfer Learning / Fine-tuning</td>
+                                <td>事前学習済みモデルの活用・調整</td>
+                            </tr>
+                            <tr>
+                                <td>Pillow / NumPy</td>
+                                <td>画像処理・数値処理</td>
+                            </tr>
+                            <tr>
+                                <td>Pandas</td>
+                                <td>データ管理・CSV出力</td>
+                            </tr>
+                            <tr>
+                                <td>Matplotlib</td>
+                                <td>評価結果の可視化</td>
+                            </tr>
+                            <tr>
+                                <td>Gradio</td>
+                                <td>Webアプリケーション構築</td>
+                            </tr>
+                            <tr>
+                                <td>Google Colab</td>
+                                <td>モデル学習・実験環境</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <article class="detail-card project-spacing">
+
+                    <span class="detail-label">TECHNOLOGY SELECTION</span>
+
+                    <h3>ResNet18を採用した理由</h3>
+
+                    <p>
+                        限られた計算資源でも学習・推論を行いやすい
+                        比較的軽量なモデルであることから採用しました。
+                    </p>
+
+                    <p>
+                        また、ImageNetで事前学習された重みを利用することで、
+                        比較的小規模なデータセットでも既存の画像特徴を
+                        活用した学習が可能になると考えました。
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- データセット -->
+        <section class="section" id="dataset">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">05 / DATASET ENGINEERING</p>
+                    <h2>データセットの構築</h2>
+                    <p class="section-description">
+                        データの量だけでなく、品質と評価条件を重視
+                    </p>
+                </div>
+
+                <div class="dataset-growth">
+
+                    <div>
+                        <p>INITIAL DATASET</p>
+                        <strong>400</strong>
+                        <span>images</span>
+                    </div>
+
+                    <span class="growth-arrow">→</span>
+
+                    <div>
+                        <p>IMPROVED DATASET</p>
+                        <strong>800</strong>
+                        <span>images</span>
+                    </div>
+
+                </div>
+
+                <div class="project-table-wrapper">
+                    <table class="project-table">
+                        <thead>
+                            <tr>
+                                <th>データの用途</th>
+                                <th>初期</th>
+                                <th>改善後</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>学習データ（Train）</td>
+                                <td>280枚</td>
+                                <td>680枚</td>
+                            </tr>
+                            <tr>
+                                <td>検証データ（Validation）</td>
+                                <td>60枚</td>
+                                <td>60枚</td>
+                            </tr>
+                            <tr>
+                                <td>テストデータ（Test）</td>
+                                <td>60枚</td>
+                                <td>60枚</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td>合計</td>
+                                <td>400枚</td>
+                                <td>800枚</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="project-note">
+                    検証データとテストデータを変更せず、
+                    各カテゴリ100枚ずつ学習データのみを追加しました。
+                </p>
+
+                <div class="project-two-columns project-spacing">
+
+                    <article class="detail-card">
+                        <span class="detail-label">DATA QUALITY</span>
+                        <h3>データ品質管理</h3>
+
+                        <ul class="project-check-list">
+                            <li>カテゴリごとのデータ数の調整</li>
+                            <li>UIDによる重複確認</li>
+                            <li>ファイルハッシュによる重複確認</li>
+                            <li>Perceptual Hashによる類似画像の確認</li>
+                            <li>収集画像のライセンス情報の管理</li>
+                        </ul>
+
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-label">DATA LEAKAGE</span>
+                        <h3>データリークの防止</h3>
+
+                        <p>
+                            同一画像や類似画像が学習データと評価データに
+                            混在すると、評価結果が過大になる可能性があります。
+                        </p>
+
+                        <p>
+                            そのため、画像収集時だけでなく、
+                            データ分割後にも重複確認を行いました。
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <figure class="result-figure project-spacing">
+                    <img
+                        src="../assets/images/classifier/dataset_improvement.png"
+                        alt="データセットの改善前後の比較グラフ"
+                        loading="lazy">
+                    <figcaption>
+                        図1. データセットの拡張
+                    </figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- 開発過程 -->
+        <section class="section project-alt" id="development">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">06 / MODEL DEVELOPMENT</p>
+                    <h2>AIモデルの開発・改善</h2>
+                    <p class="section-description">
+                        学習・評価・分析・改善を繰り返した開発プロセス
+                    </p>
+                </div>
+
+                <div class="development-timeline">
+
+                    <article class="phase">
+                        <div class="phase-marker">01</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 01</span>
+                            <h3>Baselineモデルの構築</h3>
+                            <p>
+                                初期データセット400枚を構築し、
+                                ImageNetで事前学習されたResNet18を用いて
+                                画像分類モデルを開発しました。
+                            </p>
+                            <div class="phase-result">
+                                検証精度 <strong>83.33%</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="phase">
+                        <div class="phase-marker">02</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 02</span>
+                            <h3>Fine-tuningによる改善</h3>
+                            <p>
+                                モデルのFine-tuningを行い、
+                                CGアセット画像の特徴に適応させました。
+                            </p>
+                            <div class="phase-result">
+                                検証精度 <strong>86.67%</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="phase">
+                        <div class="phase-marker">03</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 03</span>
+                            <h3>誤分類分析・データセット改善</h3>
+                            <p>
+                                混同行列や誤分類画像を確認し、
+                                分類傾向を分析しました。
+                                各カテゴリの画像を追加収集し、
+                                前処理や学習時のデータ拡張も見直しました。
+                            </p>
+                            <div class="phase-result">
+                                データセット <strong>400 → 800枚</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="phase">
+                        <div class="phase-marker">04</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 04</span>
+                            <h3>改善モデルの学習・比較</h3>
+                            <p>
+                                改善後のデータセットを使用し、
+                                BaselineとFine-tuningの両方を再学習しました。
+                                各モデルに対応する前処理を使用して
+                                評価条件の整合性を確保しました。
+                            </p>
+                            <div class="phase-result">
+                                最終モデルの検証精度 <strong>90.00%</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="phase">
+                        <div class="phase-marker">05</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 05</span>
+                            <h3>最終テスト評価</h3>
+                            <p>
+                                検証データによる比較から最終モデルを選択し、
+                                別に確保したテストデータ60枚で評価しました。
+                            </p>
+                            <div class="phase-result">
+                                最終テスト精度 <strong>93.33%</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="phase">
+                        <div class="phase-marker">06</div>
+                        <div class="phase-content">
+                            <span class="detail-label">PHASE 06</span>
+                            <h3>Webアプリケーションへの実装</h3>
+                            <p>
+                                学習済みモデルをGradioに組み込み、
+                                単一分類、一括分類、要確認判定、
+                                CSV出力を備えたアプリケーションを開発しました。
+                            </p>
+                            <div class="phase-result">
+                                <strong>Web Application</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 評価結果 -->
+        <section class="section" id="evaluation">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">07 / MODEL EVALUATION</p>
+                    <h2>モデル評価・実験結果</h2>
+                </div>
+
+                <h3 class="project-subheading">
+                    検証データによるモデル比較
+                </h3>
+
+                <div class="evaluation-chart">
+
+                    <div class="evaluation-row">
+                        <div class="evaluation-label">
+                            <span>Baseline</span>
+                            <strong>83.33%</strong>
+                        </div>
+                        <div class="evaluation-track">
+                            <div class="evaluation-bar" style="width:83.33%"></div>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-row">
+                        <div class="evaluation-label">
+                            <span>Fine-tuned</span>
+                            <strong>86.67%</strong>
+                        </div>
+                        <div class="evaluation-track">
+                            <div class="evaluation-bar" style="width:86.67%"></div>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-row">
+                        <div class="evaluation-label">
+                            <span>Improved Baseline</span>
+                            <strong>83.33%</strong>
+                        </div>
+                        <div class="evaluation-track">
+                            <div class="evaluation-bar" style="width:83.33%"></div>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-row">
+                        <div class="evaluation-label">
+                            <span>Improved Fine-tuned</span>
+                            <strong>90.00%</strong>
+                        </div>
+                        <div class="evaluation-track">
+                            <div class="evaluation-bar best-bar" style="width:90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-axis">
+                        <span>0%</span>
+                        <span>25%</span>
+                        <span>50%</span>
+                        <span>75%</span>
+                        <span>100%</span>
+                    </div>
+
+                </div>
+
+                <div class="project-table-wrapper project-spacing">
+                    <table class="project-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Baseline</td>
+                                <td>83.33%</td>
+                                <td>83.52%</td>
+                                <td>83.33%</td>
+                                <td>83.30%</td>
+                            </tr>
+                            <tr>
+                                <td>Fine-tuned</td>
+                                <td>86.67%</td>
+                                <td>87.19%</td>
+                                <td>86.67%</td>
+                                <td>86.74%</td>
+                            </tr>
+                            <tr>
+                                <td>Improved Baseline</td>
+                                <td>83.33%</td>
+                                <td>83.76%</td>
+                                <td>83.33%</td>
+                                <td>83.42%</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td>Improved Fine-tuned</td>
+                                <td>90.00%</td>
+                                <td>90.47%</td>
+                                <td>90.00%</td>
+                                <td>90.09%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="project-note">
+                    検証データ60枚を使用。
+                    Precision、Recall、F1-scoreはマクロ平均です。
+                    データ追加と前処理・学習条件を同時に変更しているため、
+                    精度向上がデータ追加のみの効果であるとは断定できません。
+                </p>
+
+                <h3 class="project-subheading">評価グラフ</h3>
+
+                <figure class="result-figure">
+                    <img
+                        src="../assets/images/classifier/model_comparison.png"
+                        alt="4種類のモデルの評価指標比較"
+                        loading="lazy">
+                    <figcaption>
+                        図2. モデルごとの評価指標比較
+                    </figcaption>
+                </figure>
+
+                <figure class="result-figure project-spacing">
+                    <img
+                        src="../assets/images/classifier/confusion_matrix_comparison.png"
+                        alt="各モデルの混同行列比較"
+                        loading="lazy">
+                    <figcaption>
+                        図3. 混同行列による分類傾向の比較
+                    </figcaption>
+                </figure>
+
+                <article class="detail-card project-spacing">
+                    <span class="detail-label">ANALYSIS</span>
+                    <h3>Vehicleカテゴリの分類性能改善</h3>
+
+                    <div class="improvement-value">
+                        <span>73.33%</span>
+                        <span>→</span>
+                        <strong>93.33%</strong>
+                    </div>
+
+                    <p>
+                        初期Baselineと最終モデルを比較すると、
+                        Vehicleカテゴリの検証Recallが20ポイント改善しました。
+                        全体の精度だけでなく、カテゴリごとの分類性能も
+                        確認することを意識しました。
+                    </p>
+                </article>
+
+                <figure class="result-figure project-spacing">
+                    <img
+                        src="../assets/images/classifier/improved_finetuned_training.png"
+                        alt="最終モデルの学習曲線"
+                        loading="lazy">
+                    <figcaption>
+                        図4. 最終モデルの学習・検証結果
+                    </figcaption>
+                </figure>
+
+                <h3 class="project-subheading">最終テスト結果</h3>
+
+                <div class="final-result">
+
+                    <div class="final-result-main">
+                        <p>FINAL TEST ACCURACY</p>
+                        <strong>93.33<span>%</span></strong>
+                        <p>60枚中56枚を正しく分類</p>
+                    </div>
+
+                    <div class="final-result-metrics">
+
+                        <div>
+                            <span>Precision</span>
+                            <strong>93.73%</strong>
+                        </div>
+
+                        <div>
+                            <span>Recall</span>
+                            <strong>93.33%</strong>
+                        </div>
+
+                        <div>
+                            <span>F1-score</span>
+                            <strong>93.32%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="project-note">
+                    テストデータは60枚と限られているため、
+                    実際の制作環境における同等の分類精度を
+                    保証するものではありません。
+                </p>
+
+            </div>
+        </section>
+
+        <!-- 工夫した点 -->
+        <section class="section project-alt" id="challenges">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">08 / ENGINEERING CHALLENGES</p>
+                    <h2>開発で工夫した点</h2>
+                </div>
+
+                <div class="project-two-columns">
+
+                    <article class="detail-card">
+                        <span class="detail-label">01 / ITERATION</span>
+                        <h3>評価結果に基づく改善</h3>
+                        <p>
+                            モデルの学習だけで終わらせず、
+                            混同行列や誤分類結果を確認し、
+                            データセットと学習条件を改善しました。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-label">02 / DEBUGGING</span>
+                        <h3>評価時の前処理の不一致を修正</h3>
+                        <p>
+                            モデル比較の過程で、学習時と評価時の
+                            画像前処理が一致していない問題を発見しました。
+                        </p>
+                        <p>
+                            各モデルに対応した前処理を使用するように
+                            修正し、適切な評価を行えるようにしました。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-label">03 / HUMAN IN THE LOOP</span>
+                        <h3>人間による確認を考慮した設計</h3>
+                        <p>
+                            AIの分類結果が常に正しいとは限らないため、
+                            最大分類スコアが70%未満の場合は
+                            「要確認」と表示する機能を実装しました。
+                        </p>
+                        <p>
+                            AIが作業を支援し、必要に応じて人間が
+                            確認する運用を想定しています。
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-label">04 / PRACTICAL DESIGN</span>
+                        <h3>実用性を意識したアプリケーション</h3>
+                        <p>
+                            Notebook上でモデルを動かすだけでなく、
+                            ブラウザで操作できるWebアプリケーションを
+                            構築しました。
+                        </p>
+                        <p>
+                            一括分類やCSV出力を実装することで、
+                            制作データ管理への応用を意識しました。
+                        </p>
+                    </article>
+
+                </div>
+
+                <h3 class="project-subheading">現在の課題</h3>
+
+                <article class="detail-card">
+
+                    <ul class="limitation-list">
+                        <li>分類カテゴリが4種類に限定されている</li>
+                        <li>テストデータが60枚と限られている</li>
+                        <li>学習精度と検証精度に差があり、過学習の可能性がある</li>
+                        <li>OBJ・FBXなどの3Dファイルを直接分類できない</li>
+                        <li>学習対象外の画像も4カテゴリのいずれかに分類される</li>
+                        <li>Softmaxスコアは実際の正解確率を保証しない</li>
+                        <li>70%の判定しきい値は暫定的な設定である</li>
+                        <li>実際のCG制作現場での業務効率化効果は未検証</li>
+                    </ul>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 今後の展望 -->
+        <section class="section" id="future">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">09 / FUTURE DEVELOPMENT</p>
+                    <h2>今後の展望</h2>
+                </div>
+
+                <div class="project-two-columns">
+
+                    <article class="detail-card">
+                        <span class="detail-label">AI DEVELOPMENT</span>
+                        <h3>分類モデルのさらなる改善</h3>
+
+                        <ul class="project-check-list">
+                            <li>データセットの拡張</li>
+                            <li>分類カテゴリの追加</li>
+                            <li>学習対象外画像の検出</li>
+                            <li>分類スコアの校正</li>
+                            <li>判定しきい値の検証</li>
+                        </ul>
+
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-label">SYSTEM DEVELOPMENT</span>
+                        <h3>CG制作環境への応用</h3>
+
+                        <ul class="project-check-list">
+                            <li>OBJ・FBX・GLBファイルへの対応</li>
+                            <li>3Dモデルの自動レンダリング</li>
+                            <li>複数視点からの画像分類</li>
+                            <li>CGアセットの自動タグ付け</li>
+                            <li>CGHubとの連携</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+                <div class="integration-box">
+
+                    <p class="eyebrow">FUTURE CONCEPT</p>
+
+                    <h3>CGHubとの連携構想</h3>
+
+                    <p>
+                        将来的には、企画しているCG制作データ管理システム
+                        「CGHub」と連携し、アセットをアップロードするだけで
+                        AIがカテゴリやタグを推定する仕組みを目指します。
+                    </p>
+
+                    <div class="integration-flow">
+
+                        <div>
+                            <small>STORAGE</small>
+                            <strong>CGHub</strong>
+                            <span>制作データ管理</span>
+                        </div>
+
+                        <span class="integration-arrow">＋</span>
+
+                        <div>
+                            <small>AI CLASSIFICATION</small>
+                            <strong>CG Asset Classifier</strong>
+                            <span>自動分類・タグ付け</span>
+                        </div>
+
+                    </div>
+
+                    <p class="project-note">
+                        ※CGHubとの連携は今後の構想であり、
+                        現時点では実装していません。
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 公開方針 -->
+        <section class="section project-alt" id="repository">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">10 / REPOSITORY & LICENSE</p>
+                    <h2>ソースコード・公開方針</h2>
+                </div>
+
+                <div class="project-two-columns">
+
+                    <article class="detail-card">
+                        <h3>GitHub公開内容</h3>
+
+                        <ul class="project-check-list">
+                            <li>データ収集・前処理コード</li>
+                            <li>モデル学習・評価Notebook</li>
+                            <li>Webアプリケーションのソースコード</li>
+                            <li>モデル比較・評価結果</li>
+                            <li>データセットの集計情報</li>
+                            <li>README・関連ドキュメント</li>
+                        </ul>
+
+                    </article>
+
+                    <article class="detail-card">
+                        <h3>データセットの取り扱い</h3>
+
+                        <p>
+                            第三者が制作したCGアセット画像を
+                            学習・評価に使用しているため、
+                            収集画像の再配布を避けています。
+                        </p>
+
+                        <p>
+                            画像データや個別画像のメタデータは非公開とし、
+                            ソースコードや集計・評価結果を公開しています。
+                            学習済みモデルについても、
+                            利用条件の確認が済むまで公開を保留しています。
+                        </p>
+
+                        <p class="project-note">
+                            公開リポジトリのみでは推論機能を実行できません。
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GitHubリンク -->
+        <section class="github-section">
+            <div class="container project-github">
+
+                <p class="eyebrow">SOURCE CODE</p>
+
+                <h2>View Project on GitHub</h2>
+
+                <p>
+                    データ収集からモデル学習・評価・Webアプリケーション化までの
+                    開発過程をGitHubに公開しています。
+                </p>
+
+                <div class="button-group">
+
+                    <a href="https://github.com/fjita-ryota/CG_Asset_Classifier-2026"
+                        class="button button-white"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        GitHubリポジトリを見る ↗
+                    </a>
+
+                    <a href="../index.html#works"
+                        class="button project-outline">
+                        ← 制作実績一覧へ戻る
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Ryota Fujita</p>
+            <a href="#">Back to Top ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>
